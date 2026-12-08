@@ -149,7 +149,7 @@ const HeroVideo = ({
           aria-hidden
         />
       </div>
-      {showLoader ? <VideoLoader progress={progress} done={loaderDone} /> : null}
+      {showLoader ? <VideoLoader done={loaderDone} /> : null}
     </>
   );
 };
