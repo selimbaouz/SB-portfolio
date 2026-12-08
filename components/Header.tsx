@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 import { useIsHydrated } from "@/hook/useIsHydrated";
 import Link from "next/link";
 import { useState } from "react";
-import BrandionaryMark from "./BrandionaryMark";
+// import BrandionaryMark from "./BrandionaryMark";
 import Menu from "./Menu";
 import HeroVideo from "./HeroVideo";
 
@@ -25,7 +25,7 @@ const HeaderPage = () => {
         <HeroVideo
           className="size-full"
           overlayClassName="bg-black/35"
-          loaderMode="full"
+          loaderMode="none"
           onLoaderDone={setLoaderDone}
         />
       </div>
@@ -90,21 +90,21 @@ const HeaderPage = () => {
           )}
         >
           <p className="text-[10px] uppercase tracking-[0.22em] md:text-[11px]">
-            Based in France
+            Based in French Riviera, France
           </p>
+          {/*
           <p className="flex flex-wrap items-center justify-end gap-1 text-[10px] uppercase tracking-[0.18em] md:text-[11px]">
-            Founder & CEO of
-            <Link
-              href="https://brandionary.com"
-              rel="noopener noreferrer"
-              target="_blank"
-              className="inline-flex items-center gap-1 font-semibold underline-offset-2 hover:underline"
-            >
-              <BrandionaryMark className="size-4" />
-              Brandionary
-            </Link>
+          Founder & CEO of
+          <Link
+          href="https://brandionary.com"
+          rel="noopener noreferrer"
+          target="_blank"
+          className="inline-flex items-center gap-1 font-semibold underline-offset-2 hover:underline"
+          >
+          <BrandionaryMark className="size-4" />
+          Brandionary
+          </Link>
           </p>
-          {/* 
           <p className="flex flex-wrap items-center justify-end gap-1 text-[10px] uppercase tracking-[0.18em] md:text-[11px]">
             Shopify Developer at
             <Link

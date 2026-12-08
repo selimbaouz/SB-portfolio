@@ -10,8 +10,8 @@ const MOBILE_VIDEO = "/videos/sb_hero_mobile.mp4";
 type HeroVideoProps = {
   className?: string;
   overlayClassName?: string;
-  /** full = always 0→100% (home). needed = only if video still loading (work/privacy). */
-  loaderMode?: "full" | "needed";
+  /** full = always 0→100%. needed = only if video still loading (work/privacy). none = no loader, page shows immediately. */
+  loaderMode?: "full" | "needed" | "none";
   onLoaderDone?: (done: boolean) => void;
 };
 
@@ -27,7 +27,7 @@ const HeroVideo = ({
   const [videoSrc, setVideoSrc] = useState(MOBILE_VIDEO);
   const [progress, setProgress] = useState(0);
   const [videoReady, setVideoReady] = useState(false);
-  const [loaderDone, setLoaderDone] = useState(false);
+  const [loaderDone, setLoaderDone] = useState(loaderMode === "none");
   const [showLoader, setShowLoader] = useState(loaderMode === "full");
 
   useEffect(() => {
@@ -35,7 +35,7 @@ const HeroVideo = ({
     const sync = () => {
       setVideoReady(false);
       setProgress(0);
-      setLoaderDone(false);
+      setLoaderDone(loaderMode === "none");
       setShowLoader(loaderMode === "full");
       setVideoSrc(mq.matches ? DESKTOP_VIDEO : MOBILE_VIDEO);
     };
@@ -125,7 +125,7 @@ const HeroVideo = ({
           ref={videoRef}
           className={cn(
             "absolute inset-0 size-full object-cover transition-opacity duration-700",
-            loaderDone ? "opacity-100" : "opacity-0"
+            loaderDone && videoReady ? "opacity-100" : "opacity-0"
           )}
           muted
           loop
